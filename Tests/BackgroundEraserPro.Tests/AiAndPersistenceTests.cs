@@ -105,6 +105,7 @@ public sealed class AiAndPersistenceTests
         }
         finally
         {
+            Microsoft.Data.Sqlite.SqliteConnection.ClearAllPools();
             Directory.Delete(dir, true);
         }
     }
