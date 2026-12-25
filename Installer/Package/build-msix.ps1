@@ -10,7 +10,7 @@ $ErrorActionPreference = "Stop"
 $manifestPath = Join-Path $PSScriptRoot "AppxManifest.xml"
 [xml]$manifest = Get-Content $manifestPath -Raw
 $expectedName = "NitaiStudio.BackgroundEraserPro"
-$expectedPublisher = "CN=BEDDC7D9-AC5D-4D93-AEC9-C98C64F43592"
+$expectedPublisher = "CN=BEDDC7D9-ACD5-4D93-AEC9-C98C64F43592"
 $expectedDisplayPublisher = "Nitai Studio"
 
 if ($manifest.Package.Identity.Name -ne $expectedName) {

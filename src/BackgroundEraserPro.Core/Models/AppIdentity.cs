@@ -8,7 +8,7 @@ public static class AppIdentity
 {
     public const string ApplicationName = "Background Eraser Pro";
     public const string PackageIdentityName = "NitaiStudio.BackgroundEraserPro";
-    public const string PackagePublisher = "CN=BEDDC7D9-AC5D-4D93-AEC9-C98C64F43592";
+    public const string PackagePublisher = "CN=BEDDC7D9-ACD5-4D93-AEC9-C98C64F43592";
     public const string PublisherDisplayName = "Nitai Studio";
     public const string PackageFamilyName = "NitaiStudio.BackgroundEraserPro_pd867tecq7eyy";
     public const string PackageSid = "S-1-15-2-4261075937-2491962776-2326571305-428341359-1840685011-3633689302-4287667648";

@@ -4,7 +4,7 @@
 
 - [x] Application Name: `Background Eraser Pro`
 - [x] Package/Identity/Name: `NitaiStudio.BackgroundEraserPro`
-- [x] Package/Identity/Publisher: `CN=BEDDC7D9-AC5D-4D93-AEC9-C98C64F43592`
+- [x] Package/Identity/Publisher: `CN=BEDDC7D9-ACD5-4D93-AEC9-C98C64F43592`
 - [x] Package/Properties/PublisherDisplayName: `Nitai Studio`
 - [x] Package Family Name (PFN): `NitaiStudio.BackgroundEraserPro_pd867tecq7eyy`
 - [x] Package SID: `S-1-15-2-4261075937-2491962776-2326571305-428341359-1840685011-3633689302-4287667648`
