@@ -20,7 +20,7 @@
 - [x] `Square310x310Logo.png` (+ `scale-200`)
 - [x] `Wide310x150Logo.png` (+ `scale-200`)
 - [x] `SplashScreen.png` (+ `scale-200`)
-- [ ] Prepare Store listing screenshots (`1366×768` or `1920×1080`) captured on Windows 11.
+- [x] Prepare Store listing screenshots (`1920×1080`, 8 PNGs in `Installer/StoreScreenshots/`).
 
 ## 3. Windows Build & Packaging Steps (Run on Windows / GitHub Actions)
 
