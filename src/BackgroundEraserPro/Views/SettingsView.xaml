@@ -1,0 +1,102 @@
+<UserControl x:Class="BackgroundEraserPro.Views.SettingsView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <ScrollViewer VerticalScrollBarVisibility="Auto" Padding="20">
+        <StackPanel MaxWidth="920">
+            <Border Style="{StaticResource CardStyle}" Margin="0,0,0,12">
+                <StackPanel>
+                    <TextBlock Text="Appearance &amp; Language" Style="{StaticResource SectionTitleStyle}" />
+                    <Grid Margin="0,0,0,8">
+                        <Grid.ColumnDefinitions><ColumnDefinition Width="220" /><ColumnDefinition Width="*" /></Grid.ColumnDefinitions>
+                        <TextBlock Text="Theme (System / Dark / Light)" VerticalAlignment="Center" Style="{StaticResource MutedLabelStyle}" />
+                        <ComboBox Grid.Column="1" ItemsSource="{Binding ThemeModes}" SelectedItem="{Binding Settings.Theme}" MaxWidth="280" HorizontalAlignment="Left" />
+                    </Grid>
+                    <Grid>
+                        <Grid.ColumnDefinitions><ColumnDefinition Width="220" /><ColumnDefinition Width="*" /></Grid.ColumnDefinitions>
+                        <TextBlock Text="Interface Language" VerticalAlignment="Center" Style="{StaticResource MutedLabelStyle}" />
+                        <ComboBox Grid.Column="1" ItemsSource="{Binding SupportedLanguages}" SelectedValuePath="Code" SelectedValue="{Binding Settings.Language}" DisplayMemberPath="NativeName" MaxWidth="280" HorizontalAlignment="Left" />
+                    </Grid>
+                </StackPanel>
+            </Border>
+
+            <Border Style="{StaticResource CardStyle}" Margin="0,0,0,12">
+                <StackPanel>
+                    <TextBlock Text="Export Defaults" Style="{StaticResource SectionTitleStyle}" />
+                    <Grid Margin="0,0,0,8">
+                        <Grid.ColumnDefinitions><ColumnDefinition Width="220" /><ColumnDefinition Width="*" /></Grid.ColumnDefinitions>
+                        <TextBlock Text="Default Export Format" VerticalAlignment="Center" Style="{StaticResource MutedLabelStyle}" />
+                        <ComboBox Grid.Column="1" ItemsSource="{Binding ExportFormats}" SelectedItem="{Binding Settings.DefaultExportFormat}" MaxWidth="220" HorizontalAlignment="Left" />
+                    </Grid>
+                    <Grid Margin="0,0,0,8">
+                        <Grid.ColumnDefinitions><ColumnDefinition Width="220" /><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
+                        <TextBlock Text="Default Output Folder" VerticalAlignment="Center" Style="{StaticResource MutedLabelStyle}" />
+                        <TextBox Grid.Column="1" Text="{Binding Settings.DefaultOutputDirectory}" Margin="0,0,8,0" />
+                        <Button Grid.Column="2" Style="{StaticResource SecondaryButtonStyle}" Content="Browse..." Command="{Binding PickDefaultOutputDirectoryCommand}" />
+                    </Grid>
+                    <Grid Margin="0,0,0,8">
+                        <Grid.ColumnDefinitions><ColumnDefinition Width="220" /><ColumnDefinition Width="*" /></Grid.ColumnDefinitions>
+                        <TextBlock Text="{Binding Settings.DefaultJpegQuality, StringFormat=Default JPEG Quality: {0}%}" VerticalAlignment="Center" Style="{StaticResource MutedLabelStyle}" />
+                        <Slider Grid.Column="1" Minimum="20" Maximum="100" Value="{Binding Settings.DefaultJpegQuality}" MaxWidth="280" HorizontalAlignment="Left" />
+                    </Grid>
+                    <Grid Margin="0,0,0,8">
+                        <Grid.ColumnDefinitions><ColumnDefinition Width="220" /><ColumnDefinition Width="*" /></Grid.ColumnDefinitions>
+                        <TextBlock Text="Default JPEG Matte Color" VerticalAlignment="Center" Style="{StaticResource MutedLabelStyle}" />
+                        <TextBox Grid.Column="1" Text="{Binding Settings.DefaultJpegBackgroundHex}" Width="140" HorizontalAlignment="Left" />
+                    </Grid>
+                    <CheckBox Content="Strip embedded metadata by default for privacy" IsChecked="{Binding Settings.StripMetadataByDefault}" Margin="0,4,0,0" />
+                </StackPanel>
+            </Border>
+
+            <Border Style="{StaticResource CardStyle}" Margin="0,0,0,12">
+                <StackPanel>
+                    <TextBlock Text="Offline AI &amp; Performance" Style="{StaticResource SectionTitleStyle}" />
+                    <Grid Margin="0,0,0,8">
+                        <Grid.ColumnDefinitions><ColumnDefinition Width="220" /><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
+                        <TextBlock Text="AI Models Directory" VerticalAlignment="Center" Style="{StaticResource MutedLabelStyle}" />
+                        <TextBox Grid.Column="1" Text="{Binding Settings.AiModelsDirectory}" Margin="0,0,8,0" />
+                        <Button Grid.Column="2" Style="{StaticResource SecondaryButtonStyle}" Content="Browse..." Command="{Binding PickAiModelsDirectoryCommand}" />
+                    </Grid>
+                    <Grid Margin="0,0,0,8">
+                        <Grid.ColumnDefinitions><ColumnDefinition Width="220" /><ColumnDefinition Width="*" /></Grid.ColumnDefinitions>
+                        <TextBlock Text="Execution Provider" VerticalAlignment="Center" Style="{StaticResource MutedLabelStyle}" />
+                        <ComboBox Grid.Column="1" ItemsSource="{Binding ExecutionProviders}" SelectedItem="{Binding Settings.PreferredExecutionProvider}" MaxWidth="280" HorizontalAlignment="Left" />
+                    </Grid>
+                    <Grid Margin="0,0,0,8">
+                        <Grid.ColumnDefinitions><ColumnDefinition Width="220" /><ColumnDefinition Width="*" /></Grid.ColumnDefinitions>
+                        <TextBlock Text="{Binding Settings.MaxBatchConcurrency, StringFormat=Batch Concurrency: {0} thread(s)}" VerticalAlignment="Center" Style="{StaticResource MutedLabelStyle}" />
+                        <Slider Grid.Column="1" Minimum="1" Maximum="4" TickFrequency="1" IsSnapToTickEnabled="True" Value="{Binding Settings.MaxBatchConcurrency}" MaxWidth="220" HorizontalAlignment="Left" />
+                    </Grid>
+                    <Grid Margin="0,0,0,8">
+                        <Grid.ColumnDefinitions><ColumnDefinition Width="220" /><ColumnDefinition Width="*" /></Grid.ColumnDefinitions>
+                        <TextBlock Text="{Binding Settings.UndoMaxSteps, StringFormat=Undo Max Steps: {0}}" VerticalAlignment="Center" Style="{StaticResource MutedLabelStyle}" />
+                        <Slider Grid.Column="1" Minimum="5" Maximum="100" Value="{Binding Settings.UndoMaxSteps}" MaxWidth="220" HorizontalAlignment="Left" />
+                    </Grid>
+                    <Grid Margin="0,0,0,8">
+                        <Grid.ColumnDefinitions><ColumnDefinition Width="220" /><ColumnDefinition Width="*" /></Grid.ColumnDefinitions>
+                        <TextBlock Text="{Binding Settings.UndoHistoryLimitMegabytes, StringFormat=Undo Memory Limit: {0} MB}" VerticalAlignment="Center" Style="{StaticResource MutedLabelStyle}" />
+                        <Slider Grid.Column="1" Minimum="64" Maximum="1024" Value="{Binding Settings.UndoHistoryLimitMegabytes}" MaxWidth="220" HorizontalAlignment="Left" />
+                    </Grid>
+                    <CheckBox Content="Enable Low Memory Mode (recommended for 4 GB RAM PCs)" IsChecked="{Binding Settings.LowMemoryMode}" Margin="0,4,0,4" />
+                    <CheckBox Content="Show completion notifications" IsChecked="{Binding Settings.ShowNotifications}" />
+                </StackPanel>
+            </Border>
+
+            <Border Style="{StaticResource ElevatedCardStyle}" Margin="0,0,0,12">
+                <StackPanel>
+                    <TextBlock Text="Privacy Guarantee &amp; System Diagnostics" Style="{StaticResource SectionTitleStyle}" />
+                    <TextBlock Text="{Binding PrivacySummary}" Style="{StaticResource MutedLabelStyle}" TextWrapping="Wrap" Margin="0,0,0,10" />
+                    <TextBlock Text="{Binding SystemDiagnostics.OsDescription, StringFormat=OS: {0}}" FontSize="11.5" Foreground="{DynamicResource TextSecondaryBrush}" />
+                    <TextBlock Text="{Binding SystemDiagnostics.LogicalProcessors, StringFormat=Logical CPU Cores: {0}}" FontSize="11.5" Foreground="{DynamicResource TextSecondaryBrush}" />
+                    <TextBlock Text="{Binding SystemDiagnostics.TotalMemoryBytes, Converter={StaticResource FileSizeConv}, StringFormat=Available RAM: {0}}" FontSize="11.5" Foreground="{DynamicResource TextSecondaryBrush}" />
+                    <TextBlock Text="{Binding SystemDiagnostics.RecommendedAiModelId, StringFormat=Recommended Local AI Model: {0}}" FontSize="11.5" Foreground="{DynamicResource AccentGoldBrush}" />
+                </StackPanel>
+            </Border>
+
+            <StackPanel Orientation="Horizontal" Margin="0,4,0,16">
+                <Button Style="{StaticResource PrimaryButtonStyle}" Content="Save Settings" Command="{Binding SaveSettingsCommand}" Margin="0,0,10,0" />
+                <Button Style="{StaticResource SecondaryButtonStyle}" Content="Reset Preferences" Command="{Binding ResetSettingsCommand}" Margin="0,0,10,0" />
+                <Button Style="{StaticResource DangerButtonStyle}" Content="Clear Processing History" Command="{Binding ClearAllHistoryCommand}" />
+            </StackPanel>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

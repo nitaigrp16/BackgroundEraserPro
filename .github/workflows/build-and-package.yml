@@ -1,0 +1,70 @@
+name: Build, Test & Package Windows Release
+
+on:
+  push:
+    branches: [ main ]
+    tags: [ 'v*' ]
+  pull_request:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  windows-build-and-package:
+    runs-on: windows-latest
+    permissions:
+      contents: write
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup .NET 10 SDK
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+
+      - name: Validate Official Store Identity & Manifest
+        run: python Installer/validate-identity.py
+
+      - name: Restore solution
+        run: dotnet restore BackgroundEraserPro.sln
+
+      - name: Build solution (Release x64)
+        run: dotnet build BackgroundEraserPro.sln -c Release -p:Platform=x64 --no-restore
+
+      - name: Run automated tests
+        run: dotnet test Tests/BackgroundEraserPro.Tests/BackgroundEraserPro.Tests.csproj -c Release --no-build --logger "trx;LogFileName=test-results.trx"
+
+      - name: Publish Background Eraser Pro (win-x64 self-contained)
+        run: >
+          dotnet publish src/BackgroundEraserPro/BackgroundEraserPro.csproj
+          -c Release
+          -r win-x64
+          -p:Platform=x64
+          --self-contained true
+          -p:PublishReadyToRun=false
+          -o publish/win-x64
+
+      - name: Verify Inno Setup 6 and build EXE installer
+        shell: pwsh
+        run: |
+          $iscc = "C:\Program Files (x86)\Inno Setup 6\ISCC.exe"
+          if (-not (Test-Path $iscc)) {
+            choco install innosetup -y --no-progress
+          }
+          & $iscc "Installer\BackgroundEraserPro.iss"
+
+      - name: Build and validate MSIX package (unsigned, Store-ready)
+        shell: pwsh
+        run: |
+          .\Installer\Package\build-msix.ps1 -PublishDir "$PWD\publish\win-x64" -OutputDir "$PWD\Installer\Output"
+
+      - name: Upload Windows EXE Installer & MSIX Artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: BackgroundEraserPro-Windows-x64-Packages
+          path: |
+            Installer/Output/*.exe
+            Installer/Output/*.msix
+            Tests/BackgroundEraserPro.Tests/TestResults/*.trx
+          retention-days: 30

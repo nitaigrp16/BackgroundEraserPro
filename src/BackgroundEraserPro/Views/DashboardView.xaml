@@ -1,0 +1,176 @@
+<UserControl x:Class="BackgroundEraserPro.Views.DashboardView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:models="clr-namespace:BackgroundEraserPro.Core.Models;assembly=BackgroundEraserPro.Core">
+    <ScrollViewer VerticalScrollBarVisibility="Auto" Padding="24">
+        <StackPanel MaxWidth="1280">
+            <!-- Hero Welcome Banner -->
+            <Border CornerRadius="16" Margin="0,0,0,18" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1" ClipToBounds="True">
+                <Border.Background>
+                    <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                        <GradientStop Color="#0A1F3D" Offset="0" />
+                        <GradientStop Color="#0D55B8" Offset="0.65" />
+                        <GradientStop Color="#0D7CFF" Offset="1" />
+                    </LinearGradientBrush>
+                </Border.Background>
+                <Grid Margin="26,22">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <StackPanel VerticalAlignment="Center" Margin="0,0,24,0">
+                        <Border HorizontalAlignment="Left" Background="#28FFD21E" BorderBrush="{DynamicResource AccentGoldBrush}" BorderThickness="1" CornerRadius="12" Padding="10,3" Margin="0,0,0,10">
+                            <TextBlock Text="BY NITAISTUDIO · MADE IN INDIA" FontSize="10.5" FontWeight="Bold" Foreground="{DynamicResource AccentGoldBrush}" />
+                        </Border>
+                        <TextBlock Text="Background Eraser Pro" FontSize="30" FontWeight="Bold" Foreground="White" />
+                        <TextBlock Text="Remove. Refine. Create. — 100% Offline Desktop Image Studio" FontSize="14" Foreground="#D9E8FF" Margin="0,4,0,16" />
+                        <StackPanel Orientation="Horizontal">
+                            <Button Style="{StaticResource GoldButtonStyle}" Content="Quick Remove Background" Command="{Binding ImportImageCommand}" Margin="0,0,10,0" />
+                            <Button Style="{StaticResource SecondaryButtonStyle}" Content="Open Manual Eraser" Command="{Binding NavigateCommand}" CommandParameter="{x:Static models:NavigationPage.ManualEraser}" Margin="0,0,10,0" />
+                            <Button Style="{StaticResource SecondaryButtonStyle}" Content="Batch Processing" Command="{Binding NavigateCommand}" CommandParameter="{x:Static models:NavigationPage.BatchProcessing}" />
+                        </StackPanel>
+                    </StackPanel>
+                    <Border Grid.Column="1" CornerRadius="12" ClipToBounds="True" BorderBrush="#44FFFFFF" BorderThickness="1" Width="178" Height="178">
+                        <Image Source="../Assets/showcase.jpg" Stretch="UniformToFill" RenderOptions.BitmapScalingMode="HighQuality" />
+                    </Border>
+                </Grid>
+            </Border>
+
+            <!-- Feature Action Cards -->
+            <UniformGrid Columns="5" Margin="-5,0,-5,18">
+                <Border Style="{StaticResource CardStyle}" Margin="5">
+                    <StackPanel>
+                        <TextBlock Text="Quick Remove" FontWeight="SemiBold" FontSize="14" Margin="0,0,0,4" />
+                        <TextBlock Text="Import &amp; isolate subjects fast." Style="{StaticResource MutedLabelStyle}" TextWrapping="Wrap" Margin="0,0,0,12" />
+                        <Button Style="{StaticResource PrimaryButtonStyle}" Content="Open" Command="{Binding ImportImageCommand}" Padding="10,6" />
+                    </StackPanel>
+                </Border>
+                <Border Style="{StaticResource CardStyle}" Margin="5">
+                    <StackPanel>
+                        <TextBlock Text="Manual Eraser" FontWeight="SemiBold" FontSize="14" Margin="0,0,0,4" />
+                        <TextBlock Text="Brush, restore &amp; magic eraser." Style="{StaticResource MutedLabelStyle}" TextWrapping="Wrap" Margin="0,0,0,12" />
+                        <Button Style="{StaticResource SecondaryButtonStyle}" Content="Launch" Command="{Binding NavigateCommand}" CommandParameter="{x:Static models:NavigationPage.ManualEraser}" />
+                    </StackPanel>
+                </Border>
+                <Border Style="{StaticResource CardStyle}" Margin="5">
+                    <StackPanel>
+                        <TextBlock Text="Automatic AI" FontWeight="SemiBold" FontSize="14" Margin="0,0,0,4" />
+                        <TextBlock Text="Local ONNX inference. Zero cloud." Style="{StaticResource MutedLabelStyle}" TextWrapping="Wrap" Margin="0,0,0,12" />
+                        <Button Style="{StaticResource SecondaryButtonStyle}" Content="Open AI" Command="{Binding NavigateCommand}" CommandParameter="{x:Static models:NavigationPage.AutomaticAiRemoval}" />
+                    </StackPanel>
+                </Border>
+                <Border Style="{StaticResource CardStyle}" Margin="5">
+                    <StackPanel>
+                        <TextBlock Text="Batch Removal" FontWeight="SemiBold" FontSize="14" Margin="0,0,0,4" />
+                        <TextBlock Text="Process entire folders safely." Style="{StaticResource MutedLabelStyle}" TextWrapping="Wrap" Margin="0,0,0,12" />
+                        <Button Style="{StaticResource SecondaryButtonStyle}" Content="Batch" Command="{Binding NavigateCommand}" CommandParameter="{x:Static models:NavigationPage.BatchProcessing}" />
+                    </StackPanel>
+                </Border>
+                <Border Style="{StaticResource CardStyle}" Margin="5">
+                    <StackPanel>
+                        <TextBlock Text="Replace BG" FontWeight="SemiBold" FontSize="14" Margin="0,0,0,4" />
+                        <TextBlock Text="Colors, gradients &amp; product mode." Style="{StaticResource MutedLabelStyle}" TextWrapping="Wrap" Margin="0,0,0,12" />
+                        <Button Style="{StaticResource SecondaryButtonStyle}" Content="Editor" Command="{Binding NavigateCommand}" CommandParameter="{x:Static models:NavigationPage.BackgroundEditor}" />
+                    </StackPanel>
+                </Border>
+            </UniformGrid>
+
+            <!-- Live SQLite Processing Statistics -->
+            <TextBlock Text="Local Processing Statistics" Style="{StaticResource SectionTitleStyle}" />
+            <UniformGrid Columns="6" Margin="-5,0,-5,18">
+                <Border Style="{StaticResource ElevatedCardStyle}" Margin="5">
+                    <StackPanel>
+                        <TextBlock Text="{Binding DashboardStats.TotalProcessed}" FontSize="24" FontWeight="Bold" Foreground="{DynamicResource AccentBlueBrush}" />
+                        <TextBlock Text="Total Processed" Style="{StaticResource MutedLabelStyle}" />
+                    </StackPanel>
+                </Border>
+                <Border Style="{StaticResource ElevatedCardStyle}" Margin="5">
+                    <StackPanel>
+                        <TextBlock Text="{Binding DashboardStats.CompletedCount}" FontSize="24" FontWeight="Bold" Foreground="{DynamicResource SuccessBrush}" />
+                        <TextBlock Text="Completed" Style="{StaticResource MutedLabelStyle}" />
+                    </StackPanel>
+                </Border>
+                <Border Style="{StaticResource ElevatedCardStyle}" Margin="5">
+                    <StackPanel>
+                        <TextBlock Text="{Binding DashboardStats.AiProcessedCount}" FontSize="24" FontWeight="Bold" Foreground="{DynamicResource AccentGoldBrush}" />
+                        <TextBlock Text="AI Cutouts" Style="{StaticResource MutedLabelStyle}" />
+                    </StackPanel>
+                </Border>
+                <Border Style="{StaticResource ElevatedCardStyle}" Margin="5">
+                    <StackPanel>
+                        <TextBlock Text="{Binding DashboardStats.ManualProcessedCount}" FontSize="24" FontWeight="Bold" />
+                        <TextBlock Text="Manual Edits" Style="{StaticResource MutedLabelStyle}" />
+                    </StackPanel>
+                </Border>
+                <Border Style="{StaticResource ElevatedCardStyle}" Margin="5">
+                    <StackPanel>
+                        <TextBlock Text="{Binding DashboardStats.TotalProjects}" FontSize="24" FontWeight="Bold" />
+                        <TextBlock Text="Saved Projects" Style="{StaticResource MutedLabelStyle}" />
+                    </StackPanel>
+                </Border>
+                <Border Style="{StaticResource ElevatedCardStyle}" Margin="5">
+                    <StackPanel>
+                        <TextBlock Text="{Binding DashboardStats.TotalOutputBytes, Converter={StaticResource FileSizeConv}}" FontSize="20" FontWeight="Bold" />
+                        <TextBlock Text="Total Exported" Style="{StaticResource MutedLabelStyle}" />
+                    </StackPanel>
+                </Border>
+            </UniformGrid>
+
+            <!-- Recent Projects & Recent Exports -->
+            <Grid Margin="0,0,0,18">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="16" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <Border Style="{StaticResource CardStyle}" Grid.Column="0">
+                    <StackPanel>
+                        <TextBlock Text="Recent Projects (.bep)" Style="{StaticResource SectionTitleStyle}" />
+                        <ListBox ItemsSource="{Binding RecentProjects}" MaxHeight="200" Background="Transparent" BorderThickness="0">
+                            <ListBox.ItemTemplate>
+                                <DataTemplate>
+                                    <DockPanel Margin="0,3">
+                                        <TextBlock Text="{Binding ProjectName}" FontWeight="SemiBold" />
+                                        <TextBlock Text="{Binding LastModifiedAt, StringFormat={}{0:MMM dd}}" Style="{StaticResource MutedLabelStyle}" HorizontalAlignment="Right" />
+                                    </DockPanel>
+                                </DataTemplate>
+                            </ListBox.ItemTemplate>
+                        </ListBox>
+                        <Button Style="{StaticResource SecondaryButtonStyle}" Content="View All Projects" Command="{Binding NavigateCommand}" CommandParameter="{x:Static models:NavigationPage.RecentProjects}" Margin="0,8,0,0" HorizontalAlignment="Left" />
+                    </StackPanel>
+                </Border>
+
+                <Border Style="{StaticResource CardStyle}" Grid.Column="2">
+                    <StackPanel>
+                        <TextBlock Text="Recent Exports" Style="{StaticResource SectionTitleStyle}" />
+                        <ListBox ItemsSource="{Binding RecentExports}" MaxHeight="200" Background="Transparent" BorderThickness="0">
+                            <ListBox.ItemTemplate>
+                                <DataTemplate>
+                                    <DockPanel Margin="0,3">
+                                        <TextBlock Text="{Binding OutputFileName}" FontWeight="SemiBold" MaxWidth="240" TextTrimming="CharacterEllipsis" />
+                                        <TextBlock Text="{Binding OutputFormat}" Foreground="{DynamicResource AccentGoldBrush}" FontSize="11" HorizontalAlignment="Right" Margin="8,0,0,0" />
+                                    </DockPanel>
+                                </DataTemplate>
+                            </ListBox.ItemTemplate>
+                        </ListBox>
+                        <Button Style="{StaticResource SecondaryButtonStyle}" Content="View History" Command="{Binding NavigateCommand}" CommandParameter="{x:Static models:NavigationPage.ProcessingHistory}" Margin="0,8,0,0" HorizontalAlignment="Left" />
+                    </StackPanel>
+                </Border>
+            </Grid>
+
+            <!-- Supported Formats Strip -->
+            <Border Style="{StaticResource ElevatedCardStyle}">
+                <WrapPanel VerticalAlignment="Center">
+                    <TextBlock Text="Supported Formats:  " FontWeight="SemiBold" Foreground="{DynamicResource TextSecondaryBrush}" VerticalAlignment="Center" />
+                    <Border Background="{DynamicResource CardBgBrush}" CornerRadius="6" Padding="8,3" Margin="4,2"><TextBlock Text="PNG (Alpha)" FontSize="11.5" /></Border>
+                    <Border Background="{DynamicResource CardBgBrush}" CornerRadius="6" Padding="8,3" Margin="4,2"><TextBlock Text="JPG / JPEG" FontSize="11.5" /></Border>
+                    <Border Background="{DynamicResource CardBgBrush}" CornerRadius="6" Padding="8,3" Margin="4,2"><TextBlock Text="WEBP (Alpha)" FontSize="11.5" /></Border>
+                    <Border Background="{DynamicResource CardBgBrush}" CornerRadius="6" Padding="8,3" Margin="4,2"><TextBlock Text="BMP" FontSize="11.5" /></Border>
+                    <Border Background="{DynamicResource CardBgBrush}" CornerRadius="6" Padding="8,3" Margin="4,2"><TextBlock Text="TIFF (LZW)" FontSize="11.5" /></Border>
+                    <Border Background="{DynamicResource CardBgBrush}" CornerRadius="6" Padding="8,3" Margin="4,2"><TextBlock Text="GIF (Frame 1)" FontSize="11.5" /></Border>
+                    <Border Background="{DynamicResource CardBgBrush}" CornerRadius="6" Padding="8,3" Margin="4,2"><TextBlock Text="ICO" FontSize="11.5" /></Border>
+                </WrapPanel>
+            </Border>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

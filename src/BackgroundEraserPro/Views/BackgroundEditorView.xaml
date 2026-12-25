@@ -1,0 +1,115 @@
+<UserControl x:Class="BackgroundEraserPro.Views.BackgroundEditorView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:controls="clr-namespace:BackgroundEraserPro.Controls">
+    <Grid Margin="14">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*" />
+            <ColumnDefinition Width="340" />
+        </Grid.ColumnDefinitions>
+
+        <Border Grid.Column="0" Margin="0,0,12,0" Background="{DynamicResource InputBgBrush}" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1" CornerRadius="12" ClipToBounds="True">
+            <controls:TransparentCanvasControl ImageSource="{Binding ComposedPreview}" ShowCheckerboard="{Binding ShowCheckerboard}" ActiveTool="Pan" />
+        </Border>
+
+        <TabControl Grid.Column="1" Background="Transparent" BorderThickness="0">
+            <!-- Tab 1: Background Replacement Studio -->
+            <TabItem Header="Background">
+                <ScrollViewer VerticalScrollBarVisibility="Auto" Padding="0,8,0,0">
+                    <StackPanel>
+                        <Border Style="{StaticResource CardStyle}" Margin="0,0,0,10">
+                            <StackPanel>
+                                <TextBlock Text="Background Mode" Style="{StaticResource SectionTitleStyle}" />
+                                <ComboBox ItemsSource="{Binding BackgroundModes}" SelectedItem="{Binding BgMode}" Margin="0,0,0,8" />
+
+                                <TextBlock Text="Solid Color Presets" Style="{StaticResource MutedLabelStyle}" Margin="0,0,0,4" />
+                                <UniformGrid Columns="5" Margin="0,0,0,8">
+                                    <Button Background="White" Height="28" Margin="2" Command="{Binding SetBgColorPresetCommand}" CommandParameter="#FFFFFF" ToolTip="White" />
+                                    <Button Background="Black" Height="28" Margin="2" Command="{Binding SetBgColorPresetCommand}" CommandParameter="#000000" ToolTip="Black" />
+                                    <Button Background="#E53935" Height="28" Margin="2" Command="{Binding SetBgColorPresetCommand}" CommandParameter="#E53935" ToolTip="Red" />
+                                    <Button Background="#0D7CFF" Height="28" Margin="2" Command="{Binding SetBgColorPresetCommand}" CommandParameter="#0D7CFF" ToolTip="Blue" />
+                                    <Button Background="#2EA043" Height="28" Margin="2" Command="{Binding SetBgColorPresetCommand}" CommandParameter="#2EA043" ToolTip="Green" />
+                                </UniformGrid>
+
+                                <TextBlock Text="Primary HEX &amp; Secondary Gradient HEX" Style="{StaticResource MutedLabelStyle}" Margin="0,2,0,3" />
+                                <UniformGrid Columns="2" Margin="0,0,0,8">
+                                    <TextBox Text="{Binding BgPrimaryHex, UpdateSourceTrigger=PropertyChanged}" Margin="0,0,3,0" />
+                                    <TextBox Text="{Binding BgSecondaryHex, UpdateSourceTrigger=PropertyChanged}" Margin="3,0,0,0" />
+                                </UniformGrid>
+
+                                <TextBlock Text="{Binding BgColorR, StringFormat=R: {0}}" Style="{StaticResource MutedLabelStyle}" />
+                                <Slider Minimum="0" Maximum="255" Value="{Binding BgColorR}" />
+                                <TextBlock Text="{Binding BgColorG, StringFormat=G: {0}}" Style="{StaticResource MutedLabelStyle}" />
+                                <Slider Minimum="0" Maximum="255" Value="{Binding BgColorG}" />
+                                <TextBlock Text="{Binding BgColorB, StringFormat=B: {0}}" Style="{StaticResource MutedLabelStyle}" />
+                                <Slider Minimum="0" Maximum="255" Value="{Binding BgColorB}" Margin="0,0,0,6" />
+                                <Button Style="{StaticResource SecondaryButtonStyle}" Content="Apply RGB Color" Command="{Binding ApplyRgbColorCommand}" Margin="0,0,0,8" />
+
+                                <TextBlock Text="{Binding BgGradientAngle, StringFormat=Gradient Angle: {0:0}°}" Style="{StaticResource MutedLabelStyle}" />
+                                <Slider Minimum="0" Maximum="360" Value="{Binding BgGradientAngle}" Margin="0,0,0,10" />
+
+                                <TextBlock Text="Custom Image Background" Style="{StaticResource MutedLabelStyle}" Margin="0,0,0,4" />
+                                <Button Style="{StaticResource SecondaryButtonStyle}" Content="Import Background Image..." Command="{Binding PickBackgroundImageCommand}" Margin="0,0,0,6" />
+                                <ComboBox ItemsSource="{Binding BackgroundImageFits}" SelectedItem="{Binding BgImageFit}" Margin="0,0,0,6" />
+                                <TextBlock Text="{Binding BgBlurRadius, StringFormat=Background Blur: {0:0.0}}" Style="{StaticResource MutedLabelStyle}" />
+                                <Slider Minimum="0" Maximum="30" Value="{Binding BgBlurRadius}" />
+                            </StackPanel>
+                        </Border>
+
+                        <Border Style="{StaticResource CardStyle}">
+                            <StackPanel>
+                                <TextBlock Text="Foreground Placement" Style="{StaticResource SectionTitleStyle}" />
+                                <TextBlock Text="{Binding FgScale, StringFormat=Scale: {0:0.00}×}" Style="{StaticResource MutedLabelStyle}" />
+                                <Slider Minimum="0.2" Maximum="2.5" Value="{Binding FgScale}" Margin="0,0,0,4" />
+                                <TextBlock Text="{Binding FgOffsetX, StringFormat=Offset X: {0:0} px}" Style="{StaticResource MutedLabelStyle}" />
+                                <Slider Minimum="-500" Maximum="500" Value="{Binding FgOffsetX}" Margin="0,0,0,4" />
+                                <TextBlock Text="{Binding FgOffsetY, StringFormat=Offset Y: {0:0} px}" Style="{StaticResource MutedLabelStyle}" />
+                                <Slider Minimum="-500" Maximum="500" Value="{Binding FgOffsetY}" Margin="0,0,0,8" />
+                                <Button Style="{StaticResource PrimaryButtonStyle}" Content="Update Preview" Command="{Binding RefreshCompositePreviewCommand}" />
+                            </StackPanel>
+                        </Border>
+                    </StackPanel>
+                </ScrollViewer>
+            </TabItem>
+
+            <!-- Tab 2: Product Photo Mode -->
+            <TabItem Header="Product Photo">
+                <ScrollViewer VerticalScrollBarVisibility="Auto" Padding="0,8,0,0">
+                    <Border Style="{StaticResource CardStyle}">
+                        <StackPanel>
+                            <TextBlock Text="Product Photo Mode" Style="{StaticResource SectionTitleStyle}" />
+                            <CheckBox Content="Enable Product Photo Workspace" IsChecked="{Binding ProductModeEnabled}" Margin="0,0,0,10" />
+
+                            <UniformGrid Columns="2" Margin="0,0,0,10">
+                                <Button Style="{StaticResource PrimaryButtonStyle}" Content="Pure White Preset" Command="{Binding ApplyProductWhitePresetCommand}" Margin="0,0,3,0" Padding="6,6" FontSize="11.5" />
+                                <Button Style="{StaticResource SecondaryButtonStyle}" Content="Transparent Preset" Command="{Binding ApplyProductTransparentPresetCommand}" Margin="3,0,0,0" Padding="6,6" FontSize="11.5" />
+                            </UniformGrid>
+
+                            <TextBlock Text="Canvas Dimensions (W × H)" Style="{StaticResource MutedLabelStyle}" Margin="0,0,0,3" />
+                            <Grid Margin="0,0,0,8">
+                                <Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /><ColumnDefinition Width="*" /></Grid.ColumnDefinitions>
+                                <TextBox Text="{Binding ProductCanvasWidth}" />
+                                <TextBlock Grid.Column="1" Text=" × " VerticalAlignment="Center" />
+                                <TextBox Grid.Column="2" Text="{Binding ProductCanvasHeight}" />
+                            </Grid>
+
+                            <TextBlock Text="Alignment" Style="{StaticResource MutedLabelStyle}" Margin="0,0,0,3" />
+                            <ComboBox ItemsSource="{Binding ProductAlignments}" SelectedItem="{Binding ProductAlignment}" Margin="0,0,0,8" />
+
+                            <TextBlock Text="{Binding ProductPadding, StringFormat=Padding: {0} px}" Style="{StaticResource MutedLabelStyle}" />
+                            <Slider Minimum="0" Maximum="240" Value="{Binding ProductPadding}" Margin="0,0,0,8" />
+
+                            <CheckBox Content="Soft Drop Shadow" IsChecked="{Binding ProductShadowEnabled}" Margin="0,0,0,6" />
+                            <TextBlock Text="{Binding ProductShadowIntensity, StringFormat=Shadow Intensity: {0:P0}}" Style="{StaticResource MutedLabelStyle}" />
+                            <Slider Minimum="0" Maximum="0.8" Value="{Binding ProductShadowIntensity}" Margin="0,0,0,6" />
+                            <TextBlock Text="{Binding ProductShadowBlur, StringFormat=Shadow Softness: {0:0} px}" Style="{StaticResource MutedLabelStyle}" />
+                            <Slider Minimum="2" Maximum="60" Value="{Binding ProductShadowBlur}" Margin="0,0,0,10" />
+
+                            <Button Style="{StaticResource GoldButtonStyle}" Content="Render Product Photo" Command="{Binding RefreshCompositePreviewCommand}" />
+                        </StackPanel>
+                    </Border>
+                </ScrollViewer>
+            </TabItem>
+        </TabControl>
+    </Grid>
+</UserControl>

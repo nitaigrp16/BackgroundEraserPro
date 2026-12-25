@@ -1,0 +1,123 @@
+<UserControl x:Class="BackgroundEraserPro.Views.AutomaticAiRemovalView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:controls="clr-namespace:BackgroundEraserPro.Controls">
+    <Grid Margin="14">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*" />
+            <ColumnDefinition Width="380" />
+        </Grid.ColumnDefinitions>
+
+        <!-- Preview Comparison -->
+        <Grid Grid.Column="0" Margin="0,0,12,0">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="*" />
+                <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+
+            <Border Style="{StaticResource ElevatedCardStyle}" Margin="0,0,0,10">
+                <DockPanel>
+                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                        <Ellipse Width="10" Height="10" Margin="0,0,8,0" Fill="{Binding HasValidAiModel, Converter={StaticResource StatusToBrush}}" />
+                        <TextBlock Text="{Binding AiStatusText}" FontWeight="SemiBold" FontSize="12.5" TextWrapping="Wrap" />
+                    </StackPanel>
+                </DockPanel>
+            </Border>
+
+            <Border Grid.Row="1" Background="{DynamicResource InputBgBrush}" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1" CornerRadius="12" ClipToBounds="True">
+                <Grid>
+                    <controls:BeforeAfterSliderControl BeforeImage="{Binding OriginalPreview}"
+                                                       AfterImage="{Binding ProcessedPreview}"
+                                                       Visibility="{Binding HasDocument, Converter={StaticResource BoolToVis}}" />
+                    <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center" Visibility="{Binding HasDocument, Converter={StaticResource InvBoolToVis}}">
+                        <TextBlock Text="Mode B — Automatic Offline AI Removal" FontSize="18" FontWeight="SemiBold" HorizontalAlignment="Center" />
+                        <TextBlock Text="Local ONNX Runtime inference — images never leave your PC." Style="{StaticResource MutedLabelStyle}" HorizontalAlignment="Center" Margin="0,4,0,14" />
+                        <Button Style="{StaticResource PrimaryButtonStyle}" Content="Import Image" Command="{Binding ImportImageCommand}" HorizontalAlignment="Center" />
+                    </StackPanel>
+                </Grid>
+            </Border>
+
+            <!-- Inference Progress Strip -->
+            <Border Grid.Row="2" Style="{StaticResource CardStyle}" Margin="0,10,0,0">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <StackPanel Margin="0,0,12,0">
+                        <DockPanel Margin="0,0,0,4">
+                            <TextBlock Text="{Binding AiProgressStage, TargetNullValue=Ready}" FontSize="12" FontWeight="SemiBold" />
+                            <TextBlock Text="{Binding LastInferenceSummary}" Style="{StaticResource MutedLabelStyle}" HorizontalAlignment="Right" FontSize="11" />
+                        </DockPanel>
+                        <ProgressBar Value="{Binding AiProgressPercent}" Maximum="100" Height="8" />
+                    </StackPanel>
+                    <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                        <Button Style="{StaticResource GoldButtonStyle}" Content="Run AI Removal" Command="{Binding RunAutomaticAiRemovalCommand}" IsEnabled="{Binding IsAiRunning, Converter={StaticResource InvBoolToVis}}" Margin="0,0,6,0" />
+                        <Button Style="{StaticResource DangerButtonStyle}" Content="Cancel" Command="{Binding CancelAiRemovalCommand}" Visibility="{Binding IsAiRunning, Converter={StaticResource BoolToVis}}" />
+                    </StackPanel>
+                </Grid>
+            </Border>
+        </Grid>
+
+        <!-- Right Model Setup & Commercially Compatible Catalog -->
+        <ScrollViewer Grid.Column="1" VerticalScrollBarVisibility="Auto">
+            <StackPanel>
+                <Border Style="{StaticResource CardStyle}" Margin="0,0,0,10">
+                    <StackPanel>
+                        <TextBlock Text="Inference Controls" Style="{StaticResource SectionTitleStyle}" />
+                        <TextBlock Text="Active Model" Style="{StaticResource MutedLabelStyle}" Margin="0,0,0,3" />
+                        <ComboBox ItemsSource="{Binding InstalledModels}" SelectedItem="{Binding SelectedInstalledModel}" DisplayMemberPath="Descriptor.DisplayName" Margin="0,0,0,8" />
+
+                        <TextBlock Text="Execution Provider (CPU Fallback Built-in)" Style="{StaticResource MutedLabelStyle}" Margin="0,0,0,3" />
+                        <ComboBox ItemsSource="{Binding ExecutionProviders}" SelectedItem="{Binding Settings.PreferredExecutionProvider}" Margin="0,0,0,8" />
+
+                        <CheckBox Content="Auto-refine mask boundary after inference" IsChecked="{Binding AiRefineEdges}" Margin="0,0,0,10" />
+
+                        <UniformGrid Columns="2">
+                            <Button Style="{StaticResource PrimaryButtonStyle}" Content="Import .onnx..." Command="{Binding ImportOnnxModelCommand}" Margin="0,0,3,0" Padding="8,6" FontSize="12" />
+                            <Button Style="{StaticResource SecondaryButtonStyle}" Content="Models Folder" Command="{Binding OpenModelsFolderCommand}" Margin="3,0,0,0" Padding="8,6" FontSize="12" />
+                        </UniformGrid>
+                        <Button Style="{StaticResource SecondaryButtonStyle}" Content="Rescan Installed Models" Command="{Binding RefreshInstalledModelsCommand}" Margin="0,6,0,0" FontSize="12" />
+                    </StackPanel>
+                </Border>
+
+                <Border Style="{StaticResource CardStyle}" Margin="0,0,0,10">
+                    <StackPanel>
+                        <TextBlock Text="Installed Local Models" Style="{StaticResource SectionTitleStyle}" />
+                        <DataGrid ItemsSource="{Binding InstalledModels}" MaxHeight="160">
+                            <DataGrid.Columns>
+                                <DataGridTextColumn Header="Model" Binding="{Binding Descriptor.DefaultFileName}" Width="*" />
+                                <DataGridTextColumn Header="Size" Binding="{Binding FileSizeBytes, Converter={StaticResource FileSizeConv}}" Width="70" />
+                                <DataGridTextColumn Header="Valid" Binding="{Binding IsValid}" Width="50" />
+                            </DataGrid.Columns>
+                        </DataGrid>
+                    </StackPanel>
+                </Border>
+
+                <Border Style="{StaticResource CardStyle}">
+                    <StackPanel>
+                        <TextBlock Text="Supported Open-License Models" Style="{StaticResource SectionTitleStyle}" />
+                        <TextBlock Text="No models are downloaded silently. Only MIT / Apache-2.0 architectures are listed (non-commercial RMBG weights excluded)." Style="{StaticResource MutedLabelStyle}" TextWrapping="Wrap" Margin="0,0,0,8" FontSize="11" />
+                        <ItemsControl ItemsSource="{Binding CatalogProfiles}">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <Border Style="{StaticResource ElevatedCardStyle}" Margin="0,0,0,6" Padding="10,8">
+                                        <StackPanel>
+                                            <DockPanel>
+                                                <TextBlock Text="{Binding DisplayName}" FontWeight="SemiBold" FontSize="12" />
+                                                <TextBlock Text="{Binding LicenseName}" Foreground="{DynamicResource SuccessBrush}" FontSize="10.5" HorizontalAlignment="Right" />
+                                            </DockPanel>
+                                            <TextBlock Text="{Binding DefaultFileName}" FontSize="10.5" Foreground="{DynamicResource AccentGoldBrush}" />
+                                            <TextBlock Text="{Binding RecommendedFor}" Style="{StaticResource MutedLabelStyle}" FontSize="10.5" TextWrapping="Wrap" Margin="0,2,0,0" />
+                                        </StackPanel>
+                                    </Border>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+        </ScrollViewer>
+    </Grid>
+</UserControl>

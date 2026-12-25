@@ -1,0 +1,164 @@
+<Window x:Class="BackgroundEraserPro.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:views="clr-namespace:BackgroundEraserPro.Views"
+        xmlns:models="clr-namespace:BackgroundEraserPro.Core.Models;assembly=BackgroundEraserPro.Core"
+        Title="Background Eraser Pro — NitaiStudio"
+        Icon="Assets/app.ico"
+        Width="1360" Height="840"
+        MinWidth="1024" MinHeight="660"
+        WindowStartupLocation="CenterScreen"
+        Background="{DynamicResource AppBgBrush}"
+        Foreground="{DynamicResource TextPrimaryBrush}"
+        FontFamily="{StaticResource AppFontFamily}"
+        AllowDrop="True"
+        Drop="Window_Drop"
+        DragOver="Window_DragOver"
+        PreviewKeyDown="Window_PreviewKeyDown">
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="244" />
+            <ColumnDefinition Width="*" />
+        </Grid.ColumnDefinitions>
+
+        <!-- ═══ Left Sidebar Navigation ═══ -->
+        <Border Grid.Column="0" Background="{DynamicResource SidebarBgBrush}" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="0,0,1,0">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="*" />
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+
+                <!-- Brand Header -->
+                <StackPanel Grid.Row="0" Margin="14,16,14,12" Orientation="Horizontal">
+                    <Image Source="Assets/app_logo_256.png" Width="40" Height="40" Margin="0,0,10,0" RenderOptions.BitmapScalingMode="HighQuality" />
+                    <StackPanel VerticalAlignment="Center">
+                        <TextBlock Text="Background Eraser Pro" FontSize="13.5" FontWeight="Bold" Foreground="{DynamicResource TextPrimaryBrush}" />
+                        <TextBlock Text="{Binding AppTaglineText}" FontSize="10.5" FontWeight="SemiBold" Foreground="{DynamicResource AccentGoldBrush}" />
+                    </StackPanel>
+                </StackPanel>
+
+                <!-- All 13 Navigation Items -->
+                <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+                    <ItemsControl x:Name="NavItemsControl" ItemsSource="{Binding NavigationItems}" Margin="0,4">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <RadioButton Style="{StaticResource NavButtonStyle}"
+                                             Click="NavItem_Click"
+                                             Loaded="NavItem_Loaded"
+                                             Tag="{Binding Page}"
+                                             AutomationProperties.Name="{Binding DefaultTitle}">
+                                    <StackPanel Orientation="Horizontal">
+                                        <Path Width="16" Height="16" Margin="0,0,10,0" Stretch="Uniform"
+                                              Fill="{Binding Foreground, RelativeSource={RelativeSource AncestorType=RadioButton}}"
+                                              Tag="{Binding IconKey}" Loaded="NavIcon_Loaded" />
+                                        <TextBlock Text="{Binding DefaultTitle}" VerticalAlignment="Center" />
+                                    </StackPanel>
+                                </RadioButton>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </ScrollViewer>
+
+                <!-- Offline Privacy & Brand Footer -->
+                <Border Grid.Row="2" Margin="12,8,12,14" Background="{DynamicResource CardElevatedBrush}" CornerRadius="10" Padding="10,8" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1">
+                    <StackPanel>
+                        <StackPanel Orientation="Horizontal" Margin="0,0,0,3">
+                            <Ellipse Width="7" Height="7" Fill="{DynamicResource SuccessBrush}" Margin="0,0,6,0" VerticalAlignment="Center" />
+                            <TextBlock Text="{Binding OfflineBadgeText}" FontSize="11" FontWeight="SemiBold" Foreground="{DynamicResource SuccessBrush}" />
+                        </StackPanel>
+                        <TextBlock Text="{Binding AppBrandingText}" FontSize="10.5" Foreground="{DynamicResource TextSecondaryBrush}" />
+                    </StackPanel>
+                </Border>
+            </Grid>
+        </Border>
+
+        <!-- ═══ Main Content Shell ═══ -->
+        <Grid Grid.Column="1">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="58" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="*" />
+                <RowDefinition Height="30" />
+            </Grid.RowDefinitions>
+
+            <!-- Top Command Bar -->
+            <Border Grid.Row="0" Background="{DynamicResource TopBarBgBrush}" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="0,0,0,1" Padding="18,0">
+                <Grid VerticalAlignment="Center">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+
+                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                        <TextBlock Text="{Binding CurrentPageTitle}" Style="{StaticResource PageTitleStyle}" FontSize="19" VerticalAlignment="Center" />
+                        <Border Margin="14,0,0,0" CornerRadius="6" Padding="8,3" Background="{DynamicResource CardElevatedBrush}" Visibility="{Binding HasDocument, Converter={StaticResource BoolToVis}}">
+                            <TextBlock Text="{Binding DocumentTitle}" FontSize="11.5" Foreground="{DynamicResource TextSecondaryBrush}" MaxWidth="280" TextTrimming="CharacterEllipsis" />
+                        </Border>
+                    </StackPanel>
+
+                    <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                        <Button Style="{StaticResource SecondaryButtonStyle}" Content="Import" Command="{Binding ImportImageCommand}" Margin="0,0,6,0" ToolTip="Import Image (Ctrl+O)" />
+                        <Button Style="{StaticResource SecondaryButtonStyle}" Content="{Binding UndoLabel}" Command="{Binding UndoCommand}" IsEnabled="{Binding CanUndo}" Margin="0,0,4,0" ToolTip="Undo (Ctrl+Z)" />
+                        <Button Style="{StaticResource SecondaryButtonStyle}" Content="{Binding RedoLabel}" Command="{Binding RedoCommand}" IsEnabled="{Binding CanRedo}" Margin="0,0,6,0" ToolTip="Redo (Ctrl+Y)" />
+                        <Button Style="{StaticResource SecondaryButtonStyle}" Content="Save .bep" Command="{Binding SaveProjectCommand}" Margin="0,0,6,0" ToolTip="Save Editable Project (Ctrl+S)" />
+                        <Button Style="{StaticResource SecondaryButtonStyle}" Content="Theme" Command="{Binding ToggleThemeQuickCommand}" Margin="0,0,8,0" ToolTip="Toggle Dark / Light Theme" />
+                        <Button Style="{StaticResource PrimaryButtonStyle}" Content="Export Image" Click="ExportButton_Click" IsEnabled="{Binding HasDocument}" ToolTip="Export Image (Ctrl+E)" />
+                    </StackPanel>
+                </Grid>
+            </Border>
+
+            <!-- Dismissible Error Banner -->
+            <Border Grid.Row="1" Background="#33EF4444" BorderBrush="{DynamicResource DangerBrush}" BorderThickness="0,0,0,1" Padding="14,7"
+                    Visibility="{Binding ErrorBannerMessage, Converter={StaticResource NullToVis}}">
+                <Grid>
+                    <TextBlock Text="{Binding ErrorBannerMessage}" Foreground="{DynamicResource TextPrimaryBrush}" FontSize="12.5" TextWrapping="Wrap" Margin="0,0,80,0" VerticalAlignment="Center" />
+                    <Button Style="{StaticResource SecondaryButtonStyle}" Content="Dismiss" Command="{Binding DismissErrorCommand}" HorizontalAlignment="Right" Padding="10,3" FontSize="11" />
+                </Grid>
+            </Border>
+
+            <!-- Active Screen Host (all 13 views genuinely instantiated) -->
+            <Grid Grid.Row="2" x:Name="ViewHost">
+                <views:DashboardView x:Name="ViewDashboard" />
+                <views:BackgroundRemoverView x:Name="ViewBackgroundRemover" Visibility="Collapsed" />
+                <views:ManualEraserView x:Name="ViewManualEraser" Visibility="Collapsed" />
+                <views:AutomaticAiRemovalView x:Name="ViewAutomaticAiRemoval" Visibility="Collapsed" />
+                <views:BatchProcessingView x:Name="ViewBatchProcessing" Visibility="Collapsed" />
+                <views:BackgroundEditorView x:Name="ViewBackgroundEditor" Visibility="Collapsed" />
+                <views:EdgeRefinementView x:Name="ViewEdgeRefinement" Visibility="Collapsed" />
+                <views:ImageLibraryView x:Name="ViewImageLibrary" Visibility="Collapsed" />
+                <views:RecentProjectsView x:Name="ViewRecentProjects" Visibility="Collapsed" />
+                <views:ProcessingHistoryView x:Name="ViewProcessingHistory" Visibility="Collapsed" />
+                <views:SettingsView x:Name="ViewSettings" Visibility="Collapsed" />
+                <views:HelpAndSupportView x:Name="ViewHelpAndSupport" Visibility="Collapsed" />
+                <views:AboutView x:Name="ViewAbout" Visibility="Collapsed" />
+
+                <!-- Subtle Busy Overlay -->
+                <Border Background="#9907111F" Visibility="{Binding IsBusy, Converter={StaticResource BoolToVis}}">
+                    <Border Background="{DynamicResource CardBgBrush}" BorderBrush="{DynamicResource AccentBlueBrush}" BorderThickness="1" CornerRadius="12" Padding="24,18" HorizontalAlignment="Center" VerticalAlignment="Center" MinWidth="280">
+                        <StackPanel>
+                            <TextBlock Text="{Binding BusyStage}" Foreground="{DynamicResource TextPrimaryBrush}" FontWeight="SemiBold" FontSize="13.5" Margin="0,0,0,10" HorizontalAlignment="Center" />
+                            <ProgressBar IsIndeterminate="True" Height="6" />
+                        </StackPanel>
+                    </Border>
+                </Border>
+            </Grid>
+
+            <!-- Bottom Status Bar -->
+            <Border Grid.Row="3" Background="{DynamicResource SidebarBgBrush}" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="0,1,0,0" Padding="14,0">
+                <Grid VerticalAlignment="Center">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Text="{Binding StatusMessage}" FontSize="11.5" Foreground="{DynamicResource TextSecondaryBrush}" TextTrimming="CharacterEllipsis" />
+                    <StackPanel Grid.Column="1" Orientation="Horizontal">
+                        <TextBlock Text="{Binding DocumentInfoText}" FontSize="11" Foreground="{DynamicResource TextMutedBrush}" Margin="0,0,16,0" />
+                        <TextBlock Text="{Binding MaskCoverageText}" FontSize="11" Foreground="{DynamicResource AccentGoldBrush}" />
+                    </StackPanel>
+                </Grid>
+            </Border>
+        </Grid>
+    </Grid>
+</Window>

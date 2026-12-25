@@ -1,0 +1,119 @@
+<UserControl x:Class="BackgroundEraserPro.Views.ManualEraserView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:controls="clr-namespace:BackgroundEraserPro.Controls"
+             xmlns:models="clr-namespace:BackgroundEraserPro.Core.Models;assembly=BackgroundEraserPro.Core">
+    <Grid Margin="14">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*" />
+            <ColumnDefinition Width="300" />
+        </Grid.ColumnDefinitions>
+
+        <!-- Interactive Manual Canvas -->
+        <Grid Grid.Column="0" Margin="0,0,12,0">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="*" />
+            </Grid.RowDefinitions>
+            <Border Style="{StaticResource ElevatedCardStyle}" Padding="10,7" Margin="0,0,0,10">
+                <WrapPanel VerticalAlignment="Center">
+                    <Button Style="{StaticResource SecondaryButtonStyle}" Content="Eraser Brush" Command="{Binding SelectToolCommand}" CommandParameter="{x:Static models:ManualToolType.EraserBrush}" Margin="0,0,4,0" Padding="10,5" />
+                    <Button Style="{StaticResource SecondaryButtonStyle}" Content="Restore Brush" Command="{Binding SelectToolCommand}" CommandParameter="{x:Static models:ManualToolType.RestoreBrush}" Margin="0,0,4,0" Padding="10,5" />
+                    <Button Style="{StaticResource SecondaryButtonStyle}" Content="Magic Eraser" Command="{Binding SelectToolCommand}" CommandParameter="{x:Static models:ManualToolType.MagicEraser}" Margin="0,0,4,0" Padding="10,5" />
+                    <Button Style="{StaticResource SecondaryButtonStyle}" Content="Eyedropper" Command="{Binding SelectToolCommand}" CommandParameter="{x:Static models:ManualToolType.ColorPicker}" Margin="0,0,4,0" Padding="10,5" />
+                    <Button Style="{StaticResource SecondaryButtonStyle}" Content="Pan" Command="{Binding SelectToolCommand}" CommandParameter="{x:Static models:ManualToolType.Pan}" Margin="0,0,10,0" Padding="10,5" />
+                    <Button Style="{StaticResource SecondaryButtonStyle}" Content="Fit" Click="Fit_Click" Margin="0,0,4,0" Padding="8,5" />
+                    <Button Style="{StaticResource SecondaryButtonStyle}" Content="1:1" Click="Actual_Click" Padding="8,5" />
+                </WrapPanel>
+            </Border>
+
+            <Border Grid.Row="1" Background="{DynamicResource InputBgBrush}" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1" CornerRadius="12" ClipToBounds="True">
+                <Grid>
+                    <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center" Visibility="{Binding HasDocument, Converter={StaticResource InvBoolToVis}}">
+                        <TextBlock Text="Mode A — Manual Background Removal" FontSize="17" FontWeight="SemiBold" HorizontalAlignment="Center" />
+                        <TextBlock Text="Works 100% offline with zero AI model required." Style="{StaticResource MutedLabelStyle}" HorizontalAlignment="Center" Margin="0,4,0,12" />
+                        <Button Style="{StaticResource PrimaryButtonStyle}" Content="Import Image" Command="{Binding ImportImageCommand}" HorizontalAlignment="Center" />
+                    </StackPanel>
+
+                    <controls:TransparentCanvasControl x:Name="ManualCanvas"
+                                                       ImageSource="{Binding ProcessedPreview}"
+                                                       ActiveTool="{Binding ActiveTool}"
+                                                       BrushSize="{Binding BrushSize}"
+                                                       ShowCheckerboard="{Binding ShowCheckerboard}"
+                                                       ZoomLevel="{Binding ZoomLevel, Mode=TwoWay}"
+                                                       BrushStrokeCompleted="ManualCanvas_BrushStrokeCompleted"
+                                                       CanvasPointClicked="ManualCanvas_CanvasPointClicked"
+                                                       FilesDropped="ManualCanvas_FilesDropped" />
+                </Grid>
+            </Border>
+        </Grid>
+
+        <!-- Manual Tool Controls -->
+        <ScrollViewer Grid.Column="1" VerticalScrollBarVisibility="Auto">
+            <StackPanel>
+                <Border Style="{StaticResource CardStyle}" Margin="0,0,0,10">
+                    <StackPanel>
+                        <TextBlock Text="Brush Settings (Eraser / Restore)" Style="{StaticResource SectionTitleStyle}" />
+                        <TextBlock Text="{Binding ActiveTool, StringFormat=Active Tool: {0}}" Foreground="{DynamicResource AccentGoldBrush}" FontSize="12" FontWeight="SemiBold" Margin="0,0,0,8" />
+
+                        <TextBlock Text="{Binding BrushSize, StringFormat=Size: {0:0} px}" Style="{StaticResource MutedLabelStyle}" />
+                        <Slider Minimum="4" Maximum="250" Value="{Binding BrushSize}" Margin="0,0,0,6" />
+
+                        <TextBlock Text="{Binding BrushHardness, StringFormat=Hardness: {0:P0}}" Style="{StaticResource MutedLabelStyle}" />
+                        <Slider Minimum="0" Maximum="1" Value="{Binding BrushHardness}" Margin="0,0,0,6" />
+
+                        <TextBlock Text="{Binding BrushOpacity, StringFormat=Opacity: {0:P0}}" Style="{StaticResource MutedLabelStyle}" />
+                        <Slider Minimum="0.05" Maximum="1" Value="{Binding BrushOpacity}" Margin="0,0,0,6" />
+
+                        <TextBlock Text="{Binding BrushFeather, StringFormat=Feathering: {0:P0}}" Style="{StaticResource MutedLabelStyle}" />
+                        <Slider Minimum="0" Maximum="1" Value="{Binding BrushFeather}" />
+                    </StackPanel>
+                </Border>
+
+                <Border Style="{StaticResource CardStyle}" Margin="0,0,0,10">
+                    <StackPanel>
+                        <TextBlock Text="Magic Eraser" Style="{StaticResource SectionTitleStyle}" />
+                        <TextBlock Text="{Binding MagicTolerance, StringFormat=Color Tolerance: {0:0}}" Style="{StaticResource MutedLabelStyle}" />
+                        <Slider Minimum="1" Maximum="80" Value="{Binding MagicTolerance}" Margin="0,0,0,6" />
+
+                        <TextBlock Text="{Binding MagicFeather, StringFormat=Feather Selection: {0:0.0} px}" Style="{StaticResource MutedLabelStyle}" />
+                        <Slider Minimum="0" Maximum="8" Value="{Binding MagicFeather}" Margin="0,0,0,6" />
+
+                        <CheckBox Content="Contiguous Flood Fill" IsChecked="{Binding MagicContiguous}" Margin="0,0,0,4" />
+                        <CheckBox Content="Edge Smoothing" IsChecked="{Binding MagicSmoothEdges}" />
+                    </StackPanel>
+                </Border>
+
+                <Border Style="{StaticResource CardStyle}" Margin="0,0,0,10">
+                    <StackPanel>
+                        <TextBlock Text="Color Range Selection" Style="{StaticResource SectionTitleStyle}" />
+                        <StackPanel Orientation="Horizontal" Margin="0,0,0,6">
+                            <Border Width="28" Height="28" CornerRadius="6" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1" Background="{Binding SelectedColorHex, Converter={StaticResource HexToBrush}}" Margin="0,0,8,0" />
+                            <TextBox Text="{Binding SelectedColorHex, UpdateSourceTrigger=PropertyChanged}" Width="120" VerticalAlignment="Center" />
+                        </StackPanel>
+                        <TextBlock Text="{Binding ColorSelectionTolerance, StringFormat=Tolerance: {0:0}}" Style="{StaticResource MutedLabelStyle}" />
+                        <Slider Minimum="1" Maximum="80" Value="{Binding ColorSelectionTolerance}" Margin="0,0,0,8" />
+
+                        <UniformGrid Columns="2" Margin="0,0,0,6">
+                            <Button Style="{StaticResource SecondaryButtonStyle}" Content="Select Color" Command="{Binding PreviewColorSelectionCommand}" Margin="0,0,3,0" Padding="6,5" FontSize="12" />
+                            <Button Style="{StaticResource PrimaryButtonStyle}" Content="Remove BG" Command="{Binding RemoveSelectedBackgroundCommand}" Margin="3,0,0,0" Padding="6,5" FontSize="12" />
+                        </UniformGrid>
+                        <UniformGrid Columns="2">
+                            <Button Style="{StaticResource SecondaryButtonStyle}" Content="Invert Selection" Command="{Binding InvertSelectionCommand}" Margin="0,0,3,0" Padding="6,5" FontSize="11.5" />
+                            <Button Style="{StaticResource SecondaryButtonStyle}" Content="Clear Selection" Command="{Binding ClearSelectionCommand}" Margin="3,0,0,0" Padding="6,5" FontSize="11.5" />
+                        </UniformGrid>
+                    </StackPanel>
+                </Border>
+
+                <Border Style="{StaticResource CardStyle}">
+                    <StackPanel>
+                        <TextBlock Text="Mask Actions" Style="{StaticResource SectionTitleStyle}" />
+                        <Button Style="{StaticResource SecondaryButtonStyle}" Content="Invert Mask" Command="{Binding InvertMaskCommand}" Margin="0,0,0,5" />
+                        <Button Style="{StaticResource SecondaryButtonStyle}" Content="Apply Mask Permanently" Command="{Binding ApplyMaskPermanentlyCommand}" Margin="0,0,0,5" />
+                        <Button Style="{StaticResource DangerButtonStyle}" Content="Reset Mask to Original" Command="{Binding ResetMaskCommand}" />
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+        </ScrollViewer>
+    </Grid>
+</UserControl>

@@ -1,0 +1,56 @@
+<UserControl x:Class="BackgroundEraserPro.Views.AboutView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:models="clr-namespace:BackgroundEraserPro.Core.Models;assembly=BackgroundEraserPro.Core">
+    <ScrollViewer VerticalScrollBarVisibility="Auto" Padding="24">
+        <StackPanel MaxWidth="920">
+            <Border Style="{StaticResource CardStyle}" Margin="0,0,0,14">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <Image Source="../Assets/app_logo.png" Width="96" Height="96" Margin="0,0,22,0" RenderOptions.BitmapScalingMode="HighQuality" />
+                    <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                        <TextBlock Text="Background Eraser Pro" FontSize="28" FontWeight="Bold" />
+                        <TextBlock Text="Remove. Refine. Create." FontSize="14" FontWeight="SemiBold" Foreground="{DynamicResource AccentGoldBrush}" Margin="0,2,0,6" />
+                        <TextBlock Text="Professional background removal and image editing software. Developed by NitaiStudio. Made in India." Style="{StaticResource MutedLabelStyle}" FontSize="13" TextWrapping="Wrap" Margin="0,0,0,10" />
+                        <StackPanel Orientation="Horizontal">
+                            <Button Style="{StaticResource PrimaryButtonStyle}" Content="https://www.nitaistudio.org" Command="{Binding OpenWebsiteCommand}" Margin="0,0,8,0" />
+                            <Button Style="{StaticResource SecondaryButtonStyle}" Content="support@nitaistudio.org" Command="{Binding EmailSupportCommand}" />
+                        </StackPanel>
+                    </StackPanel>
+                </Grid>
+            </Border>
+
+            <Border Style="{StaticResource CardStyle}" Margin="0,0,0,14">
+                <StackPanel>
+                    <TextBlock Text="Official Microsoft Store Package Identity" Style="{StaticResource SectionTitleStyle}" />
+                    <TextBlock Text="Version: 1.0.0 (Windows 10/11 x64)" Margin="0,0,0,3" FontSize="12.5" />
+                    <TextBlock Text="Identity Name: NitaiStudio.BackgroundEraserPro" Margin="0,0,0,3" FontSize="12.5" />
+                    <TextBlock Text="Publisher: CN=BEDDC7D9-AC5D-4D93-AEC9-C98C64F43592" Margin="0,0,0,3" FontSize="12.5" />
+                    <TextBlock Text="Publisher Display Name: Nitai Studio" Margin="0,0,0,3" FontSize="12.5" />
+                    <TextBlock Text="Package Family Name (PFN): NitaiStudio.BackgroundEraserPro_pd867tecq7eyy" Margin="0,0,0,3" FontSize="12.5" />
+                    <TextBlock Text="Package SID: S-1-15-2-4261075937-2491962776-2326571305-428341359-1840685011-3633689302-4287667648" FontSize="11.5" Foreground="{DynamicResource TextSecondaryBrush}" TextWrapping="Wrap" />
+                </StackPanel>
+            </Border>
+
+            <Border Style="{StaticResource CardStyle}" Margin="0,0,0,14">
+                <StackPanel>
+                    <TextBlock Text="Open-Source &amp; Commercially Permissive Dependencies" Style="{StaticResource SectionTitleStyle}" />
+                    <TextBlock Text="• SkiaSharp 3.119.4 — MIT License (image decode, encode, compositing)" FontSize="12.5" Margin="0,0,0,3" />
+                    <TextBlock Text="• BitMiracle.LibTiff.NET 2.4.660 — BSD-3-Clause License (TIFF RGBA/LZW)" FontSize="12.5" Margin="0,0,0,3" />
+                    <TextBlock Text="• Microsoft.ML.OnnxRuntime 1.32.0 — MIT License (local offline AI inference)" FontSize="12.5" Margin="0,0,0,3" />
+                    <TextBlock Text="• Microsoft.Data.Sqlite 10.0.16 — MIT License (local history &amp; library)" FontSize="12.5" Margin="0,0,0,3" />
+                    <TextBlock Text="• CommunityToolkit.Mvvm 8.4.2 — MIT License (MVVM infrastructure)" FontSize="12.5" Margin="0,0,0,3" />
+                    <TextBlock Text="• Microsoft.Extensions.DependencyInjection / Logging 10.0.16 — MIT License" FontSize="12.5" Margin="0,0,0,6" />
+                    <TextBlock Text="No GPL/AGPL dependencies. No SixLabors.ImageSharp split-license dependency. No ads, subscriptions, or cloud image uploads." Style="{StaticResource MutedLabelStyle}" TextWrapping="Wrap" />
+                </StackPanel>
+            </Border>
+
+            <Border Style="{StaticResource ElevatedCardStyle}">
+                <TextBlock Text="Copyright © 2026 NitaiStudio. All rights reserved. Made in India." Foreground="{DynamicResource TextSecondaryBrush}" HorizontalAlignment="Center" />
+            </Border>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>
